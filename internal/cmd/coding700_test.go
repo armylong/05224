@@ -1,0 +1,65 @@
+package cmd
+
+import (
+	"context"
+	"flag"
+	"fmt"
+	"testing"
+	"time"
+
+	larkcore "github.com/larksuite/oapi-sdk-go/v3/core"
+	"github.com/urfave/cli/v2"
+)
+
+func TestCoding700InitHandler(t *testing.T) {
+	flagSet := flag.NewFlagSet("test", flag.ContinueOnError)
+	flagSet.String("base", "base", "基础项目名称")
+	// flagSet.String("project", "project", "项目名称")
+	// flagSet.String("image", "repo", "镜像名称")
+	cliCtx := cli.NewContext(nil, flagSet, nil)
+	Coding700InitHandler(cliCtx)
+}
+
+func TestCoding700UploadTaskDataHandler(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Second)
+	defer cancel()
+	cliCtx := &cli.Context{Context: ctx}
+	Coding700UploadTaskDataHandler(cliCtx)
+}
+
+func TestGetRepoRecord(t *testing.T) {
+	cliCtx := &cli.Context{
+		Context: context.Background(),
+	}
+	ret, err := Coding700GetRepoRecord(cliCtx.Context, `https://github.com/armylong/20260516-01`)
+
+	fmt.Println(larkcore.Prettify(ret))
+	fmt.Println(err)
+}
+
+func TestGetPromptRecord(t *testing.T) {
+	cliCtx := &cli.Context{
+		Context: context.Background(),
+	}
+	ret, err := Coding700GetPromptRecord(cliCtx.Context, `recvjQynRX9hqm`, 2)
+	fmt.Println(err)
+	fmt.Println(larkcore.Prettify(ret))
+}
+
+func TestGetRolloutRecord(t *testing.T) {
+	cliCtx := &cli.Context{
+		Context: context.Background(),
+	}
+	ret, err := Coding700GetRolloutRecord(cliCtx.Context, `recvjSJmvzjwn1`, 1)
+	fmt.Println(err)
+	fmt.Println(larkcore.Prettify(ret))
+}
+
+func TestFormatJsonFile(t *testing.T) {
+	cliCtx := &cli.Context{
+		Context: context.Background(),
+	}
+	ret, err := Coding700FormatJsonFile(cliCtx.Context, `/Users/zhangzelong/works/coding700/05211`)
+	fmt.Println(err)
+	fmt.Println(larkcore.Prettify(ret))
+}
